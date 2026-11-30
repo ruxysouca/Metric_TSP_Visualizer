@@ -24,3 +24,19 @@ class MetricTSPSolver:
         self.distance_matrix = matrix
         self.num_nodes = size
         return self.distance_matrix
+
+    def is_metric_graph(self):
+        n = self.num_nodes
+        dist = self.distance_matrix
+
+        for a in range(n):
+            for b in range(n):
+                if a == b:
+                    continue
+                for c in range(n):
+                    if c == a or c == b:
+                        continue
+                    if dist[a][b] + dist[b][c] < dist[a][c]:
+                        return False, (a + 1, b + 1, c + 1)
+
+        return True, None
