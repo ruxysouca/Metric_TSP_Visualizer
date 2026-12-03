@@ -19,4 +19,45 @@ class TSPVisualizerApp:
         self.tour_nodes = []
         self.tour_edges = []
         self.tour_cost = 0
-        
+
+        control_frame = tk.Frame(self.root, pady=10)
+        control_frame.grid(row=0, column=0)
+
+        self.load_button = tk.Button(
+            control_frame, text="Load matrix", width=14,
+            font=("Courier", 10, "bold"), command=self.load_matrix_file
+        )
+        self.load_button.grid(row=0, column=0, padx=8)
+
+        self.mst_button = tk.Button(
+            control_frame, text="Compute MST", width=14, state=tk.DISABLED,
+            font=("Courier", 10, "bold"), command=self.compute_mst
+        )
+        self.mst_button.grid(row=0, column=1, padx=8)
+
+        self.tour_button = tk.Button(
+            control_frame, text="Courier tour", width=14, state=tk.DISABLED,
+            font=("Courier", 10, "bold"), command=self.compute_tour
+        )
+        self.tour_button.grid(row=0, column=2, padx=8)
+
+        self.result_label = tk.Label(
+            control_frame,
+            text="Metric: -\nMST cost: -\nTour cost: -",
+            font=("Courier", 10, "bold"),
+            justify=tk.LEFT
+        )
+        self.result_label.grid(row=0, column=3, padx=15)
+
+        self.canvas = tk.Canvas(self.root, bg="white", width=860, height=540)
+        self.canvas.grid(row=1, column=0, padx=60, pady=10)
+
+    def load_matrix_file(self):
+        pass
+
+    def compute_mst(self):
+        pass
+
+    def compute_tour(self):
+        pass
+
