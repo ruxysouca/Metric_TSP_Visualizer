@@ -65,6 +65,74 @@ class TSPVisualizerApp:
             y = center_y + radius * math.sin(angle)
             self.node_positions.append((x, y))
 
+    def draw_graph(self):
+        self.canvas.delete("all")
+        n = self.solver.num_nodes
+        dist = self.solver.distance_matrix
+
+        if n == 0 or not self.node_positions:
+            return
+
+        for i in range(n):
+            for j in range(i+1, n):
+                x1, y1 = self.node_positions[i]
+                x2, y2 = self.node_positions[j]
+                self.canvas.create_line(x1, y1, x2, y2, fill = "#bdc3c7", width = 1)
+
+                mid_x = (x1 + x2) / 2
+                mid_y = (y1 + y2) / 2
+                self.canvas.create_text(
+                    mid_x, mid_y, text=str(dist[i][j]),
+                    fill = "#7f8c8d", font=("Courier", 9, "bold")
+                )
+
+        for u, v, weight in self.mst_edges:
+            x1, y1 = self.node_positions[u]
+            x2, y2 = self.node_positions[v]
+            self.canvas.create_line(
+                x1, y1, x2, y2,
+                fill = "#27ae60", width = 4
+            )
+
+            mid_x = (x1 + x2) / 2
+            mid_y = (y1 + y2) / 2
+            self.canvas.create_text(
+                mid_x, mid_y, text=str(weight),
+                fill = "#1e8449", font = ("Courier", 10, "bold")
+            )
+
+        for u, v, weight in self.tour_edges:
+            x1, y1 = self.node_positions[u]
+            x2, y2 = self.node_positions[v]
+            self.canvas.create_line(
+                x1, y1, x2, y2,
+                fill="#2980b9", width=3, dash=(6, 3)
+            )
+
+            mid_x = (x1 + x2) / 2
+            mid_y = (y1 + y2) / 2
+            self.canvas.create_text(
+                mid_x, mid_y, text=str(weight),
+                fill="#1f618d", font=("Courier", 10, "bold")
+            )
+
+        node_radius = 20
+        for i, (x, y) in enumerate(self.node_positions):
+            fill_color = "#f39c12" if i == 0 else "#ecf0f1"
+            outline_color = "#d35400" if i == 0 else "#2c3e50"
+            self.canvas.create_oval(
+                x - node_radius, y - node_radius,
+                x + node_radius, y + node_radius,
+                fill=fill_color, outline=outline_color, width=2
+            )
+            label = "1 (D)" if i == 0 else str(i + 1)
+            self.canvas.create_text(
+                x, y,
+                text=label,
+                fill="#2c3e50", font=("Courier", 10, "bold")
+            )
+
+
     def load_matrix_file(self):
         pass
 
