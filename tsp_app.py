@@ -115,7 +115,7 @@ class TSPVisualizerApp:
                 fill="#1f618d", font=("Courier", 10, "bold")
             )
 
-        node_radius = 20
+        node_radius = 24
         for i, (x, y) in enumerate(self.node_positions):
             fill_color = "#f39c12" if i == 0 else "#ecf0f1"
             outline_color = "#d35400" if i == 0 else "#2c3e50"
@@ -124,11 +124,12 @@ class TSPVisualizerApp:
                 x + node_radius, y + node_radius,
                 fill=fill_color, outline=outline_color, width=2
             )
-            label = "1 (D)" if i == 0 else str(i + 1)
+            label = "1\n(D)" if i == 0 else str(i + 1)
             self.canvas.create_text(
                 x, y,
                 text=label,
-                fill="#2c3e50", font=("Courier", 10, "bold")
+                fill="#2c3e50", font=("Courier", 9, "bold"),
+                justify=tk.CENTER
             )
 
 
