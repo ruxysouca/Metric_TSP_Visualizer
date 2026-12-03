@@ -134,7 +134,42 @@ class TSPVisualizerApp:
 
 
     def load_matrix_file(self):
-        pass
+        file_path = filedialog.askopenfilename(
+            initialdir=".",
+            title="Select distance matrix file",
+            filetypes=[("Text files", "*.txt"), ("All files", "*.*")]
+        )
+        if not file_path:
+            return
+
+        try:
+            self.solver.load_distance_matrix(file_path)
+        except Exception as error:
+            messagebox.showerror("Invalid Matrix", str(error))
+            return
+
+        self.mst_edges = []
+        self.mst_cost = 0
+        self.tour_nodes = []
+        self.tour_edges = []
+        self.tour_cost = 0
+
+        is_metric, violation = self.solver.is_metric_graph()
+        if is_metric:
+            metric_status = "Yes (triangle inequality holds)"
+        else:
+            a, b, c = violation
+            metric_status = f"No (violated by {a}->{b}->{c})"
+
+        self.result_label.config(
+            text=f"Metric: {metric_status}\nMST cost: -\nTour cost: -"
+        )
+
+        self.compute_node_positions()
+        self.draw_graph()
+
+        self.mst_button.config(state=tk.NORMAL)
+        self.tour_button.config(state=tk.DISABLED)
 
     def compute_mst(self):
         pass
