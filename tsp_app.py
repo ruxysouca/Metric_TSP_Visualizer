@@ -3,6 +3,7 @@ import tkinter as tk
 from tkinter import filedialog, messagebox
 from tsp_solver import MetricTSPSolver
 
+
 class TSPVisualizerApp:
 
     def __init__(self, root):
@@ -55,7 +56,7 @@ class TSPVisualizerApp:
         n = self.solver.num_nodes
         center_x = int(self.canvas["width"]) / 2
         center_y = int(self.canvas["height"]) / 2
-        radius = min(center_x, center_y)  * 0.75
+        radius = min(center_x, center_y) * 0.75
 
         self.node_positions = []
         for i in range(n):
@@ -73,46 +74,31 @@ class TSPVisualizerApp:
             return
 
         for i in range(n):
-            for j in range(i+1, n):
+            for j in range(i + 1, n):
                 x1, y1 = self.node_positions[i]
                 x2, y2 = self.node_positions[j]
-                self.canvas.create_line(x1, y1, x2, y2, fill = "#bdc3c7", width = 1)
+                self.canvas.create_line(x1, y1, x2, y2, fill="#bdc3c7", width=1)
 
-                mid_x = (x1 + x2) / 2
-                mid_y = (y1 + y2) / 2
-                self.canvas.create_text(
-                    mid_x, mid_y, text=str(dist[i][j]),
-                    fill = "#7f8c8d", font=("Courier", 9, "bold")
-                )
-
-        for u, v, weight in self.mst_edges:
+        for u, v, _ in self.mst_edges:
             x1, y1 = self.node_positions[u]
             x2, y2 = self.node_positions[v]
-            self.canvas.create_line(
-                x1, y1, x2, y2,
-                fill = "#27ae60", width = 4
-            )
+            self.canvas.create_line(x1, y1, x2, y2, fill="#27ae60", width=4)
 
-            mid_x = (x1 + x2) / 2
-            mid_y = (y1 + y2) / 2
-            self.canvas.create_text(
-                mid_x, mid_y, text=str(weight),
-                fill = "#1e8449", font = ("Courier", 10, "bold")
-            )
-
-        for u, v, weight in self.tour_edges:
+        for u, v, _ in self.tour_edges:
             x1, y1 = self.node_positions[u]
             x2, y2 = self.node_positions[v]
-            self.canvas.create_line(
-                x1, y1, x2, y2,
-                fill="#2980b9", width=3, dash=(6, 3)
-            )
+            self.canvas.create_line(x1, y1, x2, y2, fill="#2980b9", width=3, dash=(6, 3))
 
+        active_edges = {(min(u, v), max(u, v)) for u, v, _ in self.mst_edges + self.tour_edges}
+        for u, v in active_edges:
+            x1, y1 = self.node_positions[u]
+            x2, y2 = self.node_positions[v]
             mid_x = (x1 + x2) / 2
             mid_y = (y1 + y2) / 2
+            self.canvas.create_rectangle(mid_x - 10, mid_y - 8, mid_x + 10, mid_y + 8, fill="white", outline="")
             self.canvas.create_text(
-                mid_x, mid_y, text=str(weight),
-                fill="#1f618d", font=("Courier", 10, "bold")
+                mid_x, mid_y, text=str(dist[u][v]),
+                fill="#2c3e50", font=("Courier", 10, "bold")
             )
 
         node_radius = 24
@@ -131,7 +117,6 @@ class TSPVisualizerApp:
                 fill="#2c3e50", font=("Courier", 9, "bold"),
                 justify=tk.CENTER
             )
-
 
     def load_matrix_file(self):
         file_path = filedialog.askopenfilename(
@@ -208,4 +193,3 @@ class TSPVisualizerApp:
         )
 
         self.draw_graph()
-
