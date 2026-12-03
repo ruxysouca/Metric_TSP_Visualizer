@@ -78,3 +78,42 @@ class MetricTSPSolver:
                     parent[v] = u
 
         return mst_edges, total_mst_cost
+
+    def compute_approximate_tsp_tour(self, mst_edges, start_node = 0):
+        n = self.num_nodes
+        if n == 0:
+            return [], [], 0
+
+        tree_adj = {node: [] for node in range(n)}
+        for u, v, _ in mst_edges:
+            tree_adj[u].append(v)
+            tree_adj[v].append(u)
+
+        for node in tree_adj:
+            tree_adj[node].sort()
+
+        visited = set()
+        stack = [start_node]
+        preorder_tour = []
+
+        while stack:
+            current = stack.pop()
+            if current not in visited:
+                visited.add(current)
+                preorder_tour.append(current)
+                for neighbor in reversed(tree_adj[current]):
+                    if neighbor not in visited:
+                        stack.append(neighbor)
+
+        preorder_tour.append(start_node)
+
+        tour_edges = []
+        total_tour_cost = 0
+        for i in range(len(preorder_tour) - 1):
+            u = preorder_tour[i]
+            v = preorder_tour[i + 1]
+            cost = self.distance_matrix[u][v]
+            tour_edges.append((u, v, cost))
+            total_tour_cost += cost
+
+        return preorder_tour, tour_edges, total_tour_cost
