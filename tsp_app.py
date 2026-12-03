@@ -172,7 +172,23 @@ class TSPVisualizerApp:
         self.tour_button.config(state=tk.DISABLED)
 
     def compute_mst(self):
-        pass
+        if self.solver.num_nodes == 0:
+            return
+
+        self.mst_edges, self.mst_cost = self.solver.compute_minimum_spanning_tree(start_node=0)
+        self.tour_nodes = []
+        self.tour_edges = []
+        self.tour_cost = 0
+
+        current_lines = self.result_label.cget("text").splitlines()
+        metric_line = current_lines[0] if current_lines else "Metric: -"
+
+        self.result_label.config(
+            text=f"{metric_line}\nMST cost: {self.mst_cost} km\nTour cost: -"
+        )
+
+        self.draw_graph()
+        self.tour_button.config(state=tk.NORMAL)
 
     def compute_tour(self):
         pass
