@@ -52,6 +52,19 @@ class TSPVisualizerApp:
         self.canvas = tk.Canvas(self.root, bg="white", width=860, height=540)
         self.canvas.grid(row=1, column=0, padx=60, pady=10)
 
+    def compute_node_positions(self):
+        n = self.solver.num_nodes
+        center_x = int(self.canvas["width"]) / 2
+        center_y = int(self.canvas["height"]) / 2
+        radius = min(center_x, center_y)  * 0.75
+
+        self.node_positions = []
+        for i in range(n):
+            angle = -math.pi / 2 + (2 * math.pi * i) / n
+            x = center_x + radius * math.cos(angle)
+            y = center_y + radius * math.sin(angle)
+            self.node_positions.append((x, y))
+
     def load_matrix_file(self):
         pass
 
