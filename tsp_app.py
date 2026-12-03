@@ -90,16 +90,26 @@ class TSPVisualizerApp:
             self.canvas.create_line(x1, y1, x2, y2, fill="#2980b9", width=3, dash=(6, 3))
 
         active_edges = {(min(u, v), max(u, v)) for u, v, _ in self.mst_edges + self.tour_edges}
-        for u, v in active_edges:
-            x1, y1 = self.node_positions[u]
-            x2, y2 = self.node_positions[v]
-            mid_x = (x1 + x2) / 2
-            mid_y = (y1 + y2) / 2
-            self.canvas.create_rectangle(mid_x - 10, mid_y - 8, mid_x + 10, mid_y + 8, fill="white", outline="")
-            self.canvas.create_text(
-                mid_x, mid_y, text=str(dist[u][v]),
-                fill="#2c3e50", font=("Courier", 10, "bold")
-            )
+        for i in range(n):
+            for j in range(i + 1, n):
+                x1, y1 = self.node_positions[i]
+                x2, y2 = self.node_positions[j]
+                if (i, j) in active_edges:
+                    lx = (x1 + x2) / 2
+                    ly = (y1 + y2) / 2
+                    self.canvas.create_rectangle(lx - 10, ly - 8, lx + 10, ly + 8, fill="white", outline="")
+                    self.canvas.create_text(
+                        lx, ly, text=str(dist[i][j]),
+                        fill="#2c3e50", font=("Courier", 10, "bold")
+                    )
+                else:
+                    lx = x1 + 0.28 * (x2 - x1)
+                    ly = y1 + 0.28 * (y2 - y1)
+                    self.canvas.create_rectangle(lx - 7, ly - 6, lx + 7, ly + 6, fill="white", outline="")
+                    self.canvas.create_text(
+                        lx, ly, text=str(dist[i][j]),
+                        fill="#7f8c8d", font=("Courier", 8)
+                    )
 
         node_radius = 24
         for i, (x, y) in enumerate(self.node_positions):
