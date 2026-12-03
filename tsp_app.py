@@ -1,5 +1,4 @@
 import math
-import os
 import tkinter as tk
 from tkinter import filedialog, messagebox
 from tsp_solver import MetricTSPSolver
@@ -191,5 +190,21 @@ class TSPVisualizerApp:
         self.tour_button.config(state=tk.NORMAL)
 
     def compute_tour(self):
-        pass
+        if not self.mst_edges:
+            return
+
+        self.tour_nodes, self.tour_edges, self.tour_cost = (
+            self.solver.compute_approximate_tsp_tour(self.mst_edges, start_node=0)
+        )
+
+        current_lines = self.result_label.cget("text").splitlines()
+        metric_line = current_lines[0] if len(current_lines) > 0 else "Metric: -"
+        mst_line = current_lines[1] if len(current_lines) > 1 else "MST cost: -"
+
+        route_str = " -> ".join(str(node + 1) for node in self.tour_nodes)
+        self.result_label.config(
+            text=f"{metric_line}\n{mst_line}\nTour ({self.tour_cost} km): {route_str}"
+        )
+
+        self.draw_graph()
 
